@@ -5,6 +5,7 @@ create-pages:
     - mkdir -p public
 
     # Language folders
+    - cp -r 1_Library public/ || true
     - cp -r Afrikaans public/ || true
     - cp -r Albania public/ || true
     - cp -r Arabic public/ || true
