@@ -232,6 +232,25 @@ def build_library(root: Path) -> None:
     print('LIBRARY PAGE: veilocity-library.html')
 
 
+def update_home_translate(html: str) -> str:
+    """Match the Court's top-right Google Translate link, without an embedded widget."""
+    from urllib.parse import quote
+    from html import escape
+    public_url = "https://truthunbent.github.io/veilocity/index.html"
+    translate_url = "https://translate.google.com/translate?sl=auto&tl=en&u=" + quote(public_url, safe="")
+    button = (
+        '<div id="veilocity-home-translate" class="notranslate" '
+        'style="max-width:1200px;margin:14px auto 12px;padding:0 18px;text-align:right">'
+        '<a href="' + escape(translate_url, quote=True) + '" target="_blank" rel="noopener noreferrer" '
+        'style="display:inline-block;background:#307b78;color:#fff;'
+        'padding:10px 18px;border-radius:22px;font:600 14px system-ui,sans-serif;'
+        'text-decoration:none;box-shadow:0 3px 10px #55412e22">'
+        '&#127760; Translate with Google</a></div>'
+    )
+    html = re.sub(r'<div id="veilocity-home-translate"[^>]*>.*?</div>\s*', '', html, flags=re.S)
+    return re.sub(r'(<body\b[^>]*>)', lambda m: m.group(1) + "\n" + button + "\n", html, count=1, flags=re.I)
+
+
 def build(root: Path, write_index: bool = False) -> None:
     directories = sorted(
         (p for p in root.iterdir() if p.is_dir() and ARCHIVE_FOLDER_RE.match(p.name)),
@@ -297,6 +316,7 @@ def build(root: Path, write_index: bool = False) -> None:
     print("DOWNLOADS PAGE: veilocity-downloads.html (MEGA volumes + Google Drive)")
     update_logo2(index_path)
     index_path.write_text(update_library_button(index_path.read_text(encoding="utf-8")), encoding="utf-8")
+    index_path.write_text(update_home_translate(index_path.read_text(encoding="utf-8")), encoding="utf-8")
     build_library(root)
     print(f"LANDING PAGE PATH: {index_path}")
     print(f"COURT HTML EXISTS: {(root / COURT_FOLDER / COURT_HTML).is_file()}")
