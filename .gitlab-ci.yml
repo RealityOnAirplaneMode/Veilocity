@@ -1,0 +1,82 @@
+image: alpine:latest
+
+create-pages:
+  script:
+    - mkdir -p public
+
+    # Language folders
+    - cp -r 1_Library public/ || true
+    - cp -r Afrikaans public/ || true
+    - cp -r Albania public/ || true
+    - cp -r Arabic public/ || true
+    - cp -r Bosnia public/ || true
+    - cp -r Bulgaria public/ || true
+    - cp -r Cantonese public/ || true
+    - cp -r Czech-Republic public/ || true
+    - cp -r Danish public/ || true
+    - cp -r Dutch public/ || true
+    - cp -r English public/ || true
+    - cp -r Ethiopia public/ || true
+    - cp -r French public/ || true
+    - cp -r Georgia public/ || true
+    - cp -r German public/ || true
+    - cp -r Greece public/ || true
+    - cp -r Hebrew public/ || true
+    - cp -r Hindi public/ || true
+    - cp -r Iceland public/ || true
+    - cp -r Indonesian public/ || true
+    - cp -r Iran public/ || true
+    - cp -r Italy public/ || true
+    - cp -r Japan public/ || true
+    - cp -r Korea public/ || true
+    - cp -r Mandarin public/ || true
+    - cp -r Mongolia public/ || true
+    - cp -r Nepal public/ || true
+    - cp -r Norwegian public/ || true
+    - cp -r Philippines public/ || true
+    - cp -r Polish public/ || true
+    - cp -r Portuguese-Brazil public/ || true
+    - cp -r Romanian public/ || true
+    - cp -r Russian public/ || true
+    - cp -r Slovenian public/ || true
+    - cp -r Spanish public/ || true
+    - cp -r Sweden public/ || true
+    - cp -r Taiwan public/ || true
+    - cp -r Thailand public/ || true
+    - cp -r Turkey public/ || true
+    - cp -r Ukraine public/ || true
+    - cp -r Vietnam public/ || true
+    - cp -r Zulu public/ || true
+
+    # ENGLISH - Court: publish HTML files while preserving directories
+    - |
+      if [ -d "ENGLISH - Court" ]; then
+        find "ENGLISH - Court" -type f -name '*.html' | while IFS= read -r file; do
+          mkdir -p "public/$(dirname "$file")"
+          cp "$file" "public/$file"
+        done
+      fi
+
+    # court-of-illusions-trafficking: publish HTML files while preserving directories
+    - |
+      if [ -d "court-of-illusions-trafficking" ]; then
+        find "court-of-illusions-trafficking" -type f -name '*.html' | while IFS= read -r file; do
+          mkdir -p "public/$(dirname "$file")"
+          cp "$file" "public/$file"
+        done
+      fi
+
+    # Root-level website files
+    - cp ./*.html public/ 2>/dev/null || true
+    - cp ./*.css public/ 2>/dev/null || true
+    - cp ./*.js public/ 2>/dev/null || true
+
+    # Root-level logo
+    - cp ./logo.png public/logo.png
+    - cp ./logo2.png public/logo2.png
+
+  pages:
+    publish: public
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

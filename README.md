@@ -1,405 +1,808 @@
-# Veilocity Android — v2.81.06
 
-Multilingual offline archive viewer for Android. This release consolidates the project documentation, illustrated user guide, PDF Reader Mode improvements, and Android system-theme support.
+# Veilocity — Multilingual Archive  
+(Online Mirror + Patreon Frontend + Offline Archive)
 
-## Current release (v2.81.06)
+This repository is a multilingual archive of my social media writings, designed for preservation, accessibility, and redistribution.
 
-- **PDF Reader Mode:** follows Android's system light/dark theme (introduced v2.81.05), with original PDF rendering unchanged.
-- **PDF navigation:** icon-only navigation, page jump and editable bookmark names (v2.81.02–v2.81.03).
-- **Reader accessibility:** text search, translated Reader Mode and independent translation backups (v2.80.97–v2.81.01).
-- **Documentation:** consolidated illustrated English user guide (including the navigation reference), GitHub-friendly documentation links and a release history.
-- **Build:** `versionName 2.81.06`, `versionCode 381`. This release updates documentation and metadata; it does not introduce further reader behavior changes beyond v2.81.05.
-
-## User guides
-
-[Open the complete illustrated English user guide (PDF)](Documentation/User_Guides/Veilocity_Offline_User_Guide_v2.81.03_English.pdf)
-
-[User guide directory and translation status](Documentation/User_Guides/README.md)
-
-**Translation status:** The full English guide is included. The requested translated editions have **not yet been generated or verified**, and are not included. Do not represent this release as containing translated PDFs. The guide already incorporates the icon navigation supplement; there is no need for a separate navigation-guide PDF.
-
-When translations are completed, save each full PDF as `Veilocity_Offline_User_Guide_v2.81.03_<Language>.pdf` in `Documentation/User_Guides/`, add its relative link to this README and the guide index, and include it in the next project ZIP. These are repository PDFs, not assets bundled in the APK.
-
-## Changes and release history
-
-- [Consolidated version history](CHANGELOG.md)
-- [Today's consolidated release notes](UPDATE_v2.81.06.md)
-- [Reader system dark mode](UPDATE_v2.81.05.md)
-- [Documentation integration](UPDATE_v2.81.04.md)
-- [PDF icon navigation](UPDATE_v2.81.03.md)
-
-## Suggested Git commit
-
-```bash
-git add README.md CHANGELOG.md UPDATE_v2.81.06.md Documentation/User_Guides app/build.gradle
-git commit -m "docs(release): consolidate v2.81.06 reader updates and illustrated user guide"
-```
-
-**Validation:** ZIP archive integrity checked. APK compilation and device testing have not been performed for this packaging release.
+This is not entertainment — it’s remembrance.
 
 ---
 
-## Earlier project documentation
+## Architecture Overview
 
-# Veilocity Android v2.80.60 — Home translation save fix
+This project operates across three layers:
 
-This update is built from the **user-uploaded v2.80.58 project**, not v2.80.59 (which was not supplied). It incorporates the requested Home/Court-only translation restriction.
+### 1. GitHub (This Repository)
+- archive structure  
+- reference layer  
+- mirror of content  
 
-- Home page (`/files/index.html`): upper-right translation selector, per-language private offline save, saved-language restoration, and a verified save result.
-- Court page: existing independent Court translation and save interface unchanged.
-- Country, Library, and document pages: no new global translation control.
-- Translation is on-demand, using ML Kit's English-source models. Automatic source-language detection is not included.
-- Original files are never changed. Translation saving is only confirmed when the write succeeds.
+This is **not the primary interface**.
 
-**Testing:** Full Android Gradle build and device tests have not been run. Test the Home page with a short translation, close/reopen the app, select View saved, and confirm offline behavior. ML Kit model downloads require connectivity initially.
+---
 
-# Veilocity Android v2.80.58
+### 2. Patreon (Online Frontend)
+Primary online access point:
 
-**Page-level translation preview:** The toolbar language dropdown is removed. A matching “🌐 Translate with Google” control appears at the upper-right of local HTML pages. Non-Court HTML translations are cached per page and language in private app storage, with offline reuse after first translation. Court retains its existing saved-language controls. PDF and spreadsheet contents are not translated. See `UPDATE_v2.80.58.md`.
+https://www.patreon.com/c/stephenchristophercooke/collections  
 
-# VeilocityAndroid
+- structured presentation  
+- curated access to content  
+- easiest way to explore online  
 
-**Veilocity — multilingual archive viewer for Android**  
-**Version:** 2.80.58
+---
 
-VeilocityAndroid is an Android Studio project for browsing a locally stored multilingual archive of HTML pages, documents, images, and videos. The app displays its bundled homepage immediately, even without a selected archive folder. Select an Arkhive folder on your device to browse its HTML pages, documents, images, and videos offline using the WebView and native document controls.
+### 3. Offline Archive (Primary System)
 
-> The app bundles starter homepage artwork and a download catalogue. Full country, Court, and Library archive content is supplied separately.
+Distributed via Google Drive and MEGA:
 
-## Offline Word and Outlook previews (v2.80.40)
+- complete archive  
+- full asset integrity  
+- portable frontend included  
+- no dependency on platforms  
 
-- `.docx`: offline, read-only extraction of paragraph text from Word XML (not pixel-perfect layout; tables are presented as text).
-- `.msg`: offline, read-only Microsoft Outlook OLE email preview, including available headers, plain-text body, and attachment filenames. Attachments are not yet extracted/opened.
-- `.doc`: recognized as a legacy Word OLE file; full text extraction is not yet supported and is explicitly reported rather than guessing document content.
-- Existing `.wav`, other audio/video, PDF, HTML, XLSX, image, and archive handling is unchanged.
-- Preview pages include basic text magnification. No network connection or external Office application is required.
+This is the **intended experience**.
 
-## Offline XLSX and CSV spreadsheet previews (v2.80.55)
+---
 
-Place `.xlsx` and `.csv` files within the selected `Arkhive/1_Library/` folder, including subfolders. Open **Library** and select a file for an offline, read-only preview. No external spreadsheet application is required.
+## Purpose
 
-- **XLSX:** multiple worksheet tabs, horizontal and vertical scrolling, text and numeric values, and text search. The viewer reads saved per-cell number formats from the workbook to display dates, clock times, elapsed times, currencies, accounting negatives, percentages, thousands separators and decimal precision where supported. Time values should not inherit currency symbols. Formats are interpreted from the workbook's styles; complex custom formats may not be reproduced exactly.
-- **CSV:** offline table preview of comma-separated data, including quoted fields and UTF-8 text. CSV does not store Excel cell-format metadata, so currency/date/time presentation is limited to the actual text in the file.
-- **Limits:** XLSX previews are limited to 12 worksheets, 1,000 rows per worksheet, 80 columns, 50,000 populated cells and 120,000 displayed cells. Large workbooks may show a limit notice.
-- **Not supported:** recalculating formulas, faithful chart/merged-cell rendering, legacy `.xls` or `.ods`. Files are never modified by the viewer.
+This archive preserves a body of work centered on:
 
-## Release v2.80.55
+- discernment  
+- personal sovereignty  
+- spiritual clarity  
+- perception and awareness  
+- autonomy and internal alignment  
 
-This is a version and documentation update based on the user-tested v2.80.54 time/currency formatting fix. No additional viewer behavior changes are intended. Android `versionName` is now `2.80.55` and `versionCode` is `331`; generated APK filenames follow the configured version.
+Each entry is compiled across multiple languages to ensure accessibility beyond borders, platforms, and algorithms.
 
-## Download Archives (MEGA)
+This is a living archive — structured, intentional, and designed to persist independently of centralized systems.
 
-Use the **Download Archives** button beside Contact and GitHub in VeilocityAndroid, or open the direct links below. The English Bundle includes English and Court content for a simplified setup.
+---
 
-### VeilocityAndroid with English Bundle
-**Included:** English and Court archives  
-**Download:** [https://mega.nz/folder/PHglWQgS#3tiuOKGQWo_W3ViS2na04Q](https://mega.nz/folder/PHglWQgS#3tiuOKGQWo_W3ViS2na04Q)
+## Offline Usage (Recommended)
 
-### VeilocityAndroid & PC Offline Frontend
-**Included:** Android and PC offline frontend  
-**Download:** [https://mega.nz/folder/IVo13S6D#noNLsVue5xmSCg9wbaaZAA](https://mega.nz/folder/IVo13S6D#noNLsVue5xmSCg9wbaaZAA)
+1. Download a volume  
+2. Extract files  
+3. Open:
 
-### Court of Illusions
-**Included:** Court of Illusions archive  
-**Download:** [https://mega.nz/folder/cUllmLKB#LZAmfGupLr4RnC6HARe6Iw](https://mega.nz/folder/cUllmLKB#LZAmfGupLr4RnC6HARe6Iw)
+Arkchive Multilingual Frontend/index.html
 
-### Volume 1
-**Included:** Arabic, Bosnia, Bulgaria  
-**Download:** [https://mega.nz/folder/DvZk3LDD#jlR6em7WKG1MuIvETs9-Dg](https://mega.nz/folder/DvZk3LDD#jlR6em7WKG1MuIvETs9-Dg)
+No installation required  
+No internet required  
 
-### Volume 2
-**Included:** French, German, Taiwan-Mandarin  
-**Download:** [https://mega.nz/folder/e6hGRJrT#aowV_WD5DXNNabhuLRNKgA](https://mega.nz/folder/e6hGRJrT#aowV_WD5DXNNabhuLRNKgA)
+---
 
-### Volume 3
-**Included:** Ethiopia, Korean, Türkiye, Ukrainian  
-**Download:** [https://mega.nz/folder/2vpRiL7Y#GH2nJQz6dCg_cNeXGaP_6w](https://mega.nz/folder/2vpRiL7Y#GH2nJQz6dCg_cNeXGaP_6w)
+## Portable Frontend
 
-### Volume 4
-**Included:** Iran, Japan, Polish  
-**Download:** [https://mega.nz/folder/Gu4HUZra#JIl85Uuev52Enbu6_M9iaA](https://mega.nz/folder/Gu4HUZra#JIl85Uuev52Enbu6_M9iaA)
+The included frontend:
 
-### Volume 5
-**Included:** English, Hebrew, Slovenia  
-**Download:** [https://mega.nz/folder/8zhCUbAb#CNPaxsmqwrBGiL6VTZm1Pg](https://mega.nz/folder/8zhCUbAb#CNPaxsmqwrBGiL6VTZm1Pg)
+- auto-detects archive folders  
+- displays by country  
+- dynamically loads flags  
+- links directly into each archive  
+- provides search across all archives  
 
-### Volume 6
-**Included:** Afrikaans, Greece, Hindi, Iceland  
-**Download:** [https://mega.nz/folder/EqhjRZQD#REsKXwwW-UtJmTqSrX2EXg](https://mega.nz/folder/EqhjRZQD#REsKXwwW-UtJmTqSrX2EXg)
+### Notes
 
-### Volume 7
-**Included:** Cantonese, Danish, Thailand  
-**Download:** [https://mega.nz/folder/IYMEVYgR#TXgEEP5kBlgGURh5hmRJgw](https://mega.nz/folder/IYMEVYgR#TXgEEP5kBlgGURh5hmRJgw)
+- built for **offline/local use**
+- ignores:
+  - version suffixes (`v015`)
+  - files containing `court` in filenames  
 
-### Volume 8
-**Included:** Dutch, Italy, Vietnam  
-**Download:** [https://mega.nz/folder/uvZB1ZwR#lCamVpOHDmKRObZ0MWeYnQ](https://mega.nz/folder/uvZB1ZwR#lCamVpOHDmKRObZ0MWeYnQ)
+---
 
-### Volume 9
-**Included:** Nepal, Sweden, Taiwan, Zulu  
-**Download:** [https://mega.nz/folder/hAUlFC6Q#E4SHZy0hFOXgFFfUPHy_Xg](https://mega.nz/folder/hAUlFC6Q#E4SHZy0hFOXgFFfUPHy_Xg)
+## Structure
 
-### Volume 10
-**Included:** Japan, Norwegian, Russia  
-**Download:** [https://mega.nz/folder/G5gjGSjI#SYwDWOSt3Dx27Np0iy3Diw](https://mega.nz/folder/G5gjGSjI#SYwDWOSt3Dx27Np0iy3Diw)
+Ark [Country] vXXX/
+  ├── manifest.js
+  ├── flag.png
+  ├── Veilocity - Text Channels - [language] [...].html
+  └── Veilocity - Text Channels - [...].html_Files/
 
-### Volume 11
-**Included:** Court of Illusions, Czech Republic, Georgia, Mongolia, Portuguese (Brazil), Romania  
-**Download:** [https://mega.nz/folder/IYEVjCyD#AHtyxit0-0K7odi1tRZR8Q](https://mega.nz/folder/IYEVjCyD#AHtyxit0-0K7odi1tRZR8Q)
+---
 
-### Volume 12
-**Included:** Albania, Spanish, Ukrainian  
-**Download:** [https://mega.nz/folder/KoRSFLbK#BKiOgAo7XFqp2eIC8V1W1w](https://mega.nz/folder/KoRSFLbK#BKiOgAo7XFqp2eIC8V1W1w)
+## Downloads (Full Archive)
 
-### Volume 13
-**Included:** Mongolia, Philippines, Romania, Sweden  
-**Download:** [https://mega.nz/folder/wJY2VJSY#KUqFBlrvW_TwZgim0XaeyQ](https://mega.nz/folder/wJY2VJSY#KUqFBlrvW_TwZgim0XaeyQ)
+### MEGA — Recommended (More Current)
 
-## Google Drive Downloads (Older Copies)
+The **VeilocityAndroid with English Bundle** offers a simple starting point: its `Arkhive` folder already includes the **English** and **Court of Illusions** content. On Android, copy the `Arkhive` folder to `/sdcard/Arkhive/`, select that archive root in VeilocityAndroid, and grant folder access. Additional country archives can be downloaded separately and placed alongside the existing folders. Preserve the original folder structure and refresh the app after adding content.
 
-**Note:** These Google Drive archives are **not as current as the MEGA downloads above**. For the latest available collections, use MEGA first.
+| Download | Included content | Link |
+|---|---|---|
+| VeilocityAndroid with English Bundle | English and Court content pre-included | [Download on MEGA](https://mega.nz/folder/PHglWQgS#3tiuOKGQWo_W3ViS2na04Q) |
+| VeilocityAndroid & PC Offline Frontend | Android and PC offline frontend | [Download on MEGA](https://mega.nz/folder/IVo13S6D#noNLsVue5xmSCg9wbaaZAA) |
+| Court of Illusions — 11/11/2026 | Standalone Court archive | [Download on MEGA](https://mega.nz/folder/cUllmLKB#LZAmfGupLr4RnC6HARe6Iw) |
+| VOL 1 | Arabic, Bosnia, Bulgaria | [Download on MEGA](https://mega.nz/folder/DvZk3LDD#jlR6em7WKG1MuIvETs9-Dg) |
+| VOL 2 | French, German, Taiwan-Mandarin | [Download on MEGA](https://mega.nz/folder/e6hGRJrT#aowV_WD5DXNNabhuLRNKgA) |
+| VOL 3 | Ethiopia, Korean, Türkiye, Ukrainian | [Download on MEGA](https://mega.nz/folder/2vpRiL7Y#GH2nJQz6dCg_cNeXGaP_6w) |
+| VOL 4 | Iran, Japan, Polish | [Download on MEGA](https://mega.nz/folder/Gu4HUZra#JIl85Uuev52Enbu6_M9iaA) |
+| VOL 5 | English, Hebrew, Slovenia | [Download on MEGA](https://mega.nz/folder/8zhCUbAb#CNPaxsmqwrBGiL6VTZm1Pg) |
+| VOL 6 | Afrikaans, Greece, Hindi, Iceland | [Download on MEGA](https://mega.nz/folder/EqhjRZQD#REsKXwwW-UtJmTqSrX2EXg) |
+| VOL 7 | Cantonese, Danish, Thailand | [Download on MEGA](https://mega.nz/folder/IYMEVYgR#TXgEEP5kBlgGURh5hmRJgw) |
+| VOL 8 | Dutch, Italy, Vietnam | [Download on MEGA](https://mega.nz/folder/uvZB1ZwR#lCamVpOHDmKRObZ0MWeYnQ) |
+| VOL 9 | Nepal, Sweden, Taiwan, Zulu | [Download on MEGA](https://mega.nz/folder/hAUlFC6Q#E4SHZy0hFOXgFFfUPHy_Xg) |
+| VOL 10 | Japan, Norwegian, Russia | [Download on MEGA](https://mega.nz/folder/G5gjGSjI#SYwDWOSt3Dx27Np0iy3Diw) |
+| VOL 11 | Court of Illusions, Czech Republic, Georgia, Mongolia, Portuguese (Brazil), Romania | [Download on MEGA](https://mega.nz/folder/IYEVjCyD#AHtyxit0-0K7odi1tRZR8Q) |
+| VOL 12 | Albania, Spanish, Ukrainian | [Download on MEGA](https://mega.nz/folder/KoRSFLbK#BKiOgAo7XFqp2eIC8V1W1w) |
+| VOL 13 | Mongolia, Philippines, Romania, Sweden | [Download on MEGA](https://mega.nz/folder/wJY2VJSY#KUqFBlrvW_TwZgim0XaeyQ) |
 
-### Court of Illusions
-**Download:** [https://drive.google.com/drive/folders/10nZ6r3ow37llZDy6O6JXmwQ1Y30JDtvU?usp=sharing](https://drive.google.com/drive/folders/10nZ6r3ow37llZDy6O6JXmwQ1Y30JDtvU?usp=sharing)
+### Google Drive — Older Copies
 
-### Additional archive downloads
-**Download:** [https://drive.google.com/drive/folders/1-ITJtqt2EpUfz6eDd1i8JW6zalth44Ed?usp=sharing](https://drive.google.com/drive/folders/1-ITJtqt2EpUfz6eDd1i8JW6zalth44Ed?usp=sharing)
+**Note:** The Google Drive archives are **not as current as the MEGA downloads above**. Use MEGA for the latest available collections.
 
+- **Court of Illusions — 11/11/2026:** [Open Google Drive](https://drive.google.com/drive/folders/10nZ6r3ow37llZDy6O6JXmwQ1Y30JDtvU?usp=sharing)
+- **Archive download:** [Open Google Drive](https://drive.google.com/drive/folders/1-ITJtqt2EpUfz6eDd1i8JW6zalth44Ed?usp=sharing)
+- **Legacy Google Drive VOL 2 (previously listed):** [Open Google Drive](https://drive.google.com/drive/folders/1LvNDBOHu1XhjR5HB8NWBv1wcKUYrqBlO?usp=sharing)
 
-### Simple setup and additional countries
+---
 
-The **VeilocityAndroid with English Bundle** is the easiest starting point: it already contains the **English** and **Court of Illusions** archives in the `Arkhive` folder. Copy the extracted `Arkhive` folder to the root of Android shared internal storage, commonly shown as `/sdcard/Arkhive/`. Open VeilocityAndroid, select the **Arkhive** folder using the Android folder picker, and grant access.
+## Additional Archive
 
-To expand your archive, download other countries from the volumes above and place their country folders alongside the existing English and Court folders **inside the same `Arkhive` root**. Preserve each folder's internal HTML and media paths, and use the app's Refresh control after adding content. You can also select an archive folder stored elsewhere on your device.
+### Epstein Files
 
-The archive files are usable offline after copying them to the device; opening MEGA download links requires an internet connection.
+Google Drive  
+https://drive.google.com/drive/folders/1XbZLq4RUyEnaSikcebfi0Bg5NLw3ck37?usp=sharing  
 
+MEGA  
+https://mega.nz/folder/Gp4CEK6B#2ZhFBqEcdCrtpdU31tn4_g  
+https://mega.nz/folder/e5B1TSZB#qJ66rsM9dO4CL18yyT5C0g  
+https://mega.nz/folder/IqZ3WAqb#oz7IEqk90CCsrtz-IJx-6w  
+https://mega.nz/folder/Mr5QAR7A#DAjBrmFZPWRcU0tQhdsebA  
+https://mega.nz/folder/AvRynZIK#7bbd_CTY355iCHK8cvPWrg  
+https://mega.nz/folder/F3JzgApT#kLchzuG2Sh83Dl-6hvgegA  
 
-## Features
+---
 
-- **Offline archive browsing:** Select an archive root folder using Android's system folder picker. The app reads files through the Storage Access Framework.
-- **Bundled homepage:** Displays the Veilocity landing page, artwork, and downloads without requiring a selected archive folder. Available country folders are discovered after folder selection; missing manifests can be generated in memory.
-- **Contextual setup guidance:** When no Arkhive folder is selected, the Download Country Archives card shows the folder-picker guidance and button. The guidance disappears once a folder is selected; the toolbar picker remains available.
-- **Court and Library empty states:** Missing Court and Library content is explained with consistent styled pages rather than a raw missing-file error.
-- **Floating Find panels:** Compact, draggable search panels for HTML and searchable PDF documents; PDF search navigates matching pages.
-- **HTML navigation:** Home, Back, Forward, Refresh, search within a page, and scroll-to-top/bottom controls.
-- **Native PDF viewer:** Page navigation, zoom, text search, and per-document bookmarks.
-- **Unified image viewer:** Opens local archive images with filename display, Zoom Out, Fit, Zoom In, zoom percentage, and touch zoom/pan controls.
-- **Court and country images:** Supports the shared image viewer across archive pages while preserving clickable country flags and Back navigation with scroll-position restoration.
-- **Video playback:** Click-to-load video placeholders reduce automatic media loading. Playback supports local byte-range requests and pauses other HTML5 videos on the same page.
-- **Compact native controls:** Collapsible navigation toolbar and subtly rounded buttons.
-- **Download Archives page:** A dedicated page provides MEGA links to the English Bundle, PC frontend, Court archive, and Volumes 1–13. External download links require internet access.
-- **Local-first:** Archive files are served to the embedded WebView through an app-local HTTP server. The app does not require a hosted archive.
+## Distribution
 
-## Requirements
+You are permitted to:
 
-- Android Studio with an Android SDK supporting **compileSdk 35**
-- Android device running **Android 8.0 (API 26)** or newer
-- An archive folder copied to the device for offline Court, Library, and country content (not required to display the bundled homepage)
+- clone  
+- download  
+- mirror  
+- redistribute  
 
-The Android project uses the application ID `org.veilocity.arkhive` and Android Studio project name `VeilocityAndroid`.
+in part or in full.
 
-## Build from source
+This includes offline versions.
 
-1. Clone or download this repository.
-2. Open the **`VeilocityAndroid`** project folder in Android Studio (the folder containing `settings.gradle`).
-3. Allow Gradle to sync and install any required SDK components.
-4. Build a debug APK for testing, or use **Build → Generate Signed Bundle / APK** for a release APK.
-5. For app updates, sign release builds using the same signing key as earlier releases.
+Condition:
+Do not misrepresent the material.
 
-Expected release APK name: **`Veilocity-v2.8.10-release.apk`** (subject to the project’s release build configuration).
+---
 
-> This repository does not include a prebuilt APK or signing credentials. The source archive was inspected, but a full Android build and device test have not been performed in this environment.
+## Support
 
-## Set up your offline archive
+Patreon  
+https://www.patreon.com/c/stephenchristophercooke/collections  
 
-1. Download the **VeilocityAndroid with English Bundle** from MEGA and extract it. The included `Arkhive` folder already contains the English and Court archives.
-2. Copy the complete `Arkhive` folder to the root of your Android internal storage, for example **`/sdcard/Arkhive/`**, preserving its subfolders and companion asset directories.
-3. Optionally download additional country/language volumes from MEGA and add their archive folders alongside English and Court within `Arkhive` (do not nest an extra `Arkhive` folder).
-4. Open Veilocity and tap the **folder selection** control (`▣`).
-5. Select the **`Arkhive` root**, not an individual language or document folder, and grant access.
-6. Browse the landing page; after adding or replacing archive content, use Refresh to update the listings.
+---
 
-Example structure:
+## Closing
 
-```text
-/sdcard/Arkhive/
-├── index.html                    # Optional custom landing page
-├── logo.png                      # Optional archive logo
-├── archives.js                   # Optional pre-generated listing
-├── court-of-illusions-trafficking/
-│   ├── ENGLISH - Court.html
-│   └── ENGLISH - Court.html_Files/
-│       ├── screenshot-example-1234.png
-│       └── document-example-5678.pdf
-├── English v101/                 # Example language folder; version may vary
-├── 1_Library/
-└── [additional country/language folders]/
-```
+This project exists for those who are:
 
-**Important:** HTML exports often refer to companion folders such as `ENGLISH - Court.html_Files`. Keep the HTML file and its matching asset folder together, with their original filenames. The display name of an attachment can differ from its actual stored filename.
+- beginning to question  
+- seeing patterns  
+- reconnecting with their internal compass  
 
-### Is a PC manifest-generation script required?
+It is not pushed.  
+It is not imposed.  
 
-**No.** The Android app can generate basic archive listings/manifests in memory. The included Python scripts are optional utilities for preparing a standalone desktop/browser archive or pre-generating metadata. They are not required for normal Android use.
+Only made available.
 
-## Privacy and connectivity
 
-The app primarily reads the folder you explicitly select. It serves archive files to its own WebView through a localhost HTTP endpoint (`127.0.0.1`); that does **not** mean the archive is uploaded to a public web server. HTML pages may nevertheless contain external links or resources, so offline availability depends on the archive's contents.
 
-## Known limitations
 
-- Very large HTML pages and media-heavy archives may still strain Android WebView memory.
-- Local video playback depends on formats/codecs supported by the device's Android WebView.
-- Some Android document providers may not support efficient random access or report file sizes, which can affect video seeking.
-- Verify image navigation and external download links on your target device before publishing a release APK.
 
-## Project layout
+Local scan source: /mnt/VAULT/1_Testimony/1_Veilocity_Work/1_DiscordDownloader/Veilocity
+HTML files found: 40
 
-```text
-VeilocityAndroid/
-├── app/
-│   ├── src/main/java/org/veilocity/arkhive/MainActivity.java
-│   ├── src/main/assets/
-│   └── build.gradle
-├── settings.gradle
-├── build.gradle
-├── README.md
-└── [optional archive preparation scripts and historical notes]
-```
+====================================================================================================
 
-## Version
+## AFRIKAANS ##
 
-**2.80.32** — Prevent duplicate Download Archives links in the left sidebar on both bundled and selected-folder homepages. Retain one link regardless of archive-folder selection; preserve the separate country-download notice.
+FILE:
+Afrikaans/Afrikaans.html
 
-**2.80.31** — Render PDF search highlighting in a separate transparent overlay above the PDF page. The overlay follows page zoom and scrolling, uses Android PDF search geometry when available, and falls back to extractable text bounds. The PDF file and bitmap remain unchanged.
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Afrikaans/Afrikaans.html
 
-**2.8.29** — Highlight PDF search matches in translucent yellow on rendered pages (Android 15+ with selectable text). Highlights follow Find navigation and clear when Find closes.
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Afrikaans/Afrikaans.html
 
-**2.8.27** — Floating, draggable Go to Page panel matching Find styling, with page-range validation and current-page prefill.
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/English/Afrikaans/Afrikaans.html
 
-**2.8.26** — Bundled homepage, contextual archive setup guidance, consistent Court and Library empty states, and floating HTML/PDF search.
 
-## License
+----------------------------------------------------------------------------------------------------
 
-No open-source license is specified in this project. If you intend others to reuse, modify, or redistribute the code, add an appropriate `LICENSE` file before publishing.
+## ALBANIA ##
 
+FILE:
+Albania/Albania.html
 
-## Image viewer return fix (v2.8.10)
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Albania/Albania.html
 
-When opening a local image from a section of an indexed HTML archive, the Android viewer now saves the active section and scroll offset. Returning with Back restores the section and position even if WebView reconstructs the document.
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Albania/Albania.html
 
-## v2.8.10 image overlay
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Albania/Albania.html
 
-Archive images now open in a full-screen overlay on top of the existing HTML page. Use the top-right X or Android Back to dismiss, preserving the original page and scroll position without a reload. Zoom, Fit and pinch gestures are available.
 
+----------------------------------------------------------------------------------------------------
 
-## v2.8.10 image overlay routing fix
+## ARABIC ##
 
-Archive image links now use the same in-page overlay across HTML archives and generated Library pages. The WebView main-frame image fallback invokes the overlay instead of navigating to a separate image-viewer document. Close with X or Android Back; the underlying document stays loaded.
+FILE:
+Arabic/Arabic.html
 
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Arabic/Arabic.html
 
-## v2.8.10 image overlay improvements
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Arabic/Arabic.html
 
-- Full directional panning, including beyond the image boundaries.
-- Separate toolbar above the photo, with Fit, zoom and close controls.
-- Pointer-event drag/pinch handling, async image decoding, and no underlying document reload.
-- Existing inline archive images and local image routing preserved.
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Arabic/Arabic.html
 
 
-## v2.8.12 Fold5 overlay layout correction
+----------------------------------------------------------------------------------------------------
 
-The photo overlay now sizes itself to the visible viewport, including foldable screen changes, and reserves extra inset space for the close/zoom toolbar. It retains the existing Court image cache and panning.
+## BOSNIA ##
 
+FILE:
+Bosnia/Bosnia.html
 
-## v2.8.16 — Country image overlay fit/pan correction
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Bosnia/Bosnia.html
 
-The image overlay uses a viewport-sized image canvas with `object-fit: contain`, so country and Court images begin centered and fully visible, and drag/zoom transforms are independent of original image dimensions. The original page remains loaded beneath the overlay.
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Bosnia/Bosnia.html
 
-### v2.8.29 — PDF search highlight compatibility
-- Support integer and floating-point PDF text bounds.
-- Highlight matches across adjacent PDF text runs where coordinates are available.
-- Log highlight extraction errors for troubleshooting instead of suppressing them.
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Bosnia/Bosnia.html
 
-### v2.80.35 — Spreadsheet zoom controls
-- Added zoom-out, zoom-in, 50–200% slider and reset controls to the offline XLSX viewer.
-- Added two-finger pinch zoom over spreadsheet grids, preserving worksheet tabs and scrolling.
-- Zoom level persists when switching worksheets; workbook remains read-only.
 
-### v2.80.34 — Android XLSX XML compatibility fix
+----------------------------------------------------------------------------------------------------
 
-- Avoid crashing when Android XML parsers do not support optional Xerces security features.
-- Reject DTDs and external XML entity resolution while reading OOXML parts.
-- Keep offline read-only XLSX viewing and existing PDF/HTML features unchanged.
+## BULGARIA ##
 
-## v2.80.40 — Court-only in-app translation
+FILE:
+Bulgaria/Bulgaria.html
 
-The installed `ENGLISH - Court.html` page now has a floating language selector backed by Google ML Kit on-device translation. The first use of each language requires an internet connection to download its model; subsequent use can be offline. Translation affects visible Court HTML text only, never archive files or attachment URLs. Original English can be restored. Translation is machine-generated and should not be relied upon as an authoritative legal translation. Large pages may take time and complex dynamic content may not be covered. All other HTML pages and document/audio viewers are unchanged.
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Bulgaria/Bulgaria.html
 
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Bulgaria/Bulgaria.html
 
-## CSV support (v2.80.51)
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Bulgaria/Bulgaria.html
 
-Place `.csv` files in `1_Library` or its subfolders. Tap to open a read-only offline table preview. UTF-8 CSV with quoted fields is supported; the source file is not modified.
 
+----------------------------------------------------------------------------------------------------
 
-## v2.80.61 — Saved Home translations indicator
+## CANTONESE ##
 
-The Home page language dropdown now shows **✓ Saved** next to languages whose translated page content is confirmed in persistent local storage. The labels refresh when opening the selector and immediately after a successful save. The Court translation system remains unchanged; country pages do not show the global translation selector.
+FILE:
+Cantonese/Cantonese.html
 
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Cantonese/Cantonese.html
 
-## v2.80.62 translation interface
-Home and Court use matching bottom translation panels, with separate saved-language preferences and offline translations. The last viewed saved language is restored on reopening each page. Country pages do not show the global translator.
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Cantonese/Cantonese.html
 
-### v2.80.63 — Home translation button and Court English-first restoration
-- Home displays the Court-style **Translate with Google** button at the upper-right; it opens the existing bottom translation panel.
-- Court now waits for the original English page to finish rendering before initializing translation and restoring the last saved language.
-- Last-used saved languages remain separate for Home and Court.
-- Country pages remain unchanged.
-- No source documents are modified.
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Cantonese/Cantonese.html
 
-### v2.80.64 — Home/Court translation controls and Court restoration
-- Home translation trigger now uses compact Court-style upper-right spacing and appearance.
-- Translate with Google opens the bottom translation panel, including from saved-translation overlays.
-- Court waits for the original English document's text structure to stabilize before restoring the last saved language.
-- Independent Home/Court language storage, saved indicators, CSV/XLSX/PDF viewers and country-page restrictions remain intact.
-- No original archive documents are modified.
-- Full Android compilation and device testing are still required.
 
-### v2.80.65 — Court automatic restore reliability
-Court waits for stable English content and retries loading the last saved language until successful or timed out. Manual language actions cancel pending automatic restoration. Home translation and viewer features are unchanged.
+----------------------------------------------------------------------------------------------------
 
-### v2.80.66
-Court automatic saved-language restoration uses bounded retries without the strict content-stability gate.
+## COURT-OF-ILLUSIONS-TRAFFICKING ##
 
-### v2.80.67 — Minimal translation panel layout
-Court panel centered along the bottom; Home panel initially hidden until top-right translation button is tapped. No floating or draggable UI.
+FILE:
+court-of-illusions-trafficking/ENGLISH - Court.html
 
-### v2.80.68
-Home translation panel is centered at the bottom, matching Court; it stays hidden until opened.
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/court-of-illusions-trafficking/ENGLISH%20-%20Court.html
 
-### v2.80.69
-Fixed Home Original action by removing invalid Court-only cancellation calls. Home and Court panels remain bottom-centered.
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/court-of-illusions-trafficking/ENGLISH%20-%20Court.html
 
-### v2.80.70
-Home Delete now deletes the selected saved language and returns to English without deleting other saved translations.
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/court-of-illusions-trafficking/ENGLISH%20-%20Court.html
 
-### v2.80.71
-The top-right Translate with Google button now appears on Home, Library folder browsers and Download Archives. Each section stores translations independently; panels open only when tapped.
 
-### v2.80.72 — Downloads and Library translation save/restore
-Fixed the Android translation storage allowlist so Library and Downloads can persist their own saved translations and language selections. Home and Court unchanged.
+----------------------------------------------------------------------------------------------------
 
-### v2.80.74 — Translation backup import fix
-Accepts JSON string language preference files alongside JSON object translation caches when importing v2.80.73 backup ZIPs.
+## CZECH-REPUBLIC ##
 
-### v2.80.75
-Home, Court, Library and Downloads share the last selected translation language, applying independently saved translations when available.
+FILE:
+Czech-Republic/Czech-Republic.html
 
-### v2.80.75
-Home, Court, Library and Downloads share the last selected translation language, applying independently saved translations when available.
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Czech-Republic/Czech-Republic.html
 
-### v2.80.75
-Home, Court, Library and Downloads share the last selected translation language, applying independently saved translations when available.
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Czech-Republic/Czech-Republic.html
 
-### v2.80.76 — Court auto-restore responsiveness
-Reduced competing full-document scans during Court startup and prioritized a single saved-language restoration after the first painted frame. Manual controls remain available.
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Czech-Republic/Czech-Republic.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## DANISH ##
+
+FILE:
+Danish/Danish.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Danish/Danish.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Danish/Danish.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Danish/Danish.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## DUTCH ##
+
+FILE:
+Dutch/Dutch.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Dutch/Dutch.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Dutch/Dutch.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Dutch/Dutch.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## ENGLISH ##
+
+FILE:
+English/English.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/English/English.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/English/English.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/English/English.html
+
+https://github.com/TruthUnbent/veilocity
+
+https://TruthUnbent/.github.io
+----------------------------------------------------------------------------------------------------
+
+## ENGLISH - COURT ##
+
+FILE:
+ENGLISH - Court/ENGLISH - Court.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/ENGLISH%20-%20Court/ENGLISH%20-%20Court.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/ENGLISH%20-%20Court/ENGLISH%20-%20Court.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/English/ENGLISH%20-%20Court/ENGLISH%20-%20Court.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## Ethiopia ##
+
+FILE:
+English/English.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Ethiopia/Ethiopia.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Ethiopia/Ethiopia.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Ethiopia/Ethiopia.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## FRENCH ##
+
+FILE:
+French/French.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/French/French.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/French/French.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/French/French.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## GEORGIA ##
+
+FILE:
+Georgia/Georgia.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Georgia/Georgia.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Georgia/Georgia.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Georgia/Georgia.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## GERMAN ##
+
+FILE:
+German/German.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/German/German.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/German/German.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/German/German.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## GREECE ##
+
+FILE:
+Greece/Greece.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Greece/Greece.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Greece/Greece.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Greece/Greece.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## HEBREW ##
+
+FILE:
+Hebrew/Hebrew.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Hebrew/Hebrew.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Hebrew/Hebrew.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Hebrew/Hebrew.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## HINDI ##
+
+FILE:
+Hindi/Hindi.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Hindi/Hindi.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Hindi/Hindi.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Hindi/Hindi.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## ICELAND ##
+
+FILE:
+Iceland/Iceland.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Iceland/Iceland.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Iceland/Iceland.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Iceland/Iceland.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## INDONESIAN ##
+
+FILE:
+Indonesian/Indonesian.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Indonesian/Indonesian.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Indonesian/Indonesian.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Indonesian/Indonesian.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## IRAN ##
+
+FILE:
+Iran/Iran.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Iran/Iran.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Iran/Iran.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Iran/Iran.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## ITALY ##
+
+FILE:
+Italy/Italy.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Italy/Italy.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Italy/Italy.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Italy/Italy.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## JAPAN ##
+
+FILE:
+Japan/Japan.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Japan/Japan.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Japan/Japan.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Japan/Japan.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## KOREA ##
+
+FILE:
+Korea/Korea.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Korea/Korea.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Korea/Korea.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Korea/Korea.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## MANDARIN ##
+
+FILE:
+Mandarin/Mandarin.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Mandarin/Mandarin.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Mandarin/Mandarin.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Mandarin/Mandarin.html
+
+
+----------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+
+## MONGOLIA ##
+
+FILE:
+Mongolia/Mongolia.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Mongolia/Mongolia.html
+
+VIEW 2 (Mirror 2): https://realityonairplanemode.github.io/Veilocity/Mongolia/Mongolia.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Mongolia/Mongolia.html
+
+----------------------------------------------------------------------------------------------------
+
+## NEPAL ##
+
+FILE:
+Nepal/Nepal.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Nepal/Nepal.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Nepal/Nepal.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Nepal/Nepal.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## NORWEGIAN ##
+
+FILE:
+Norwegian/Norwegian.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Norwegian/Norwegian.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Norwegian/Norwegian.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Norwegian/Norwegian.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## PHILIPPINES ##
+
+FILE:
+Philippines/Philippines.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Philippines/Philippines.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Philippines/Philippines.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Philippines/Philippines.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## POLISH ##
+
+FILE:
+Polish/Polish.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Polish/Polish.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Polish/Polish.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Polish/Polish.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## PORTUGUESE-BRAZIL ##
+
+FILE:
+Portuguese-Brazil/Portuguese-Brazil.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Portuguese-Brazil/Portuguese-Brazil.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Portuguese-Brazil/Portuguese-Brazil.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Portuguese-Brazil/Portuguese-Brazil.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## ROMANIAN ##
+
+FILE:
+Romanian/Romanian.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Romanian/Romanian.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Romanian/Romanian.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Romanian/Romanian.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## RUSSIAN ##
+
+FILE:
+Russian/Russian.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Russian/Russian.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Russian/Russian.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Russian/Russian.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## SLOVENIAN ##
+
+FILE:
+Slovenian/Slovenian.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Slovenian/Slovenian.html
+
+VIEW 2 (Mirror 2): https://realityonairplanemode.github.io/Veilocity/Slovenian/Slovenian.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Slovenian/Slovenian.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## SPANISH ##
+
+FILE:
+Spanish/Spanish.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Spanish/Spanish.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Spanish/Spanish.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Spanish/Spanish.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## SWEDEN ##
+
+FILE:
+Sweden/Sweden.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Sweden/Sweden.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Sweden/Sweden.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Sweden/Sweden.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## TAIWAN ##
+
+FILE:
+Taiwan/Taiwan.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Taiwan/Taiwan.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Taiwan/Taiwan.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Taiwan/Taiwan.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## THAILAND ##
+
+FILE:
+Thailand/Thailand.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Thailand/Thailand.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Thailand/Thailand.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Thailand/Thailand.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## TURKEY ##
+
+FILE:
+Turkey/Turkey.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Turkey/Turkey.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Turkey/Turkey.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Turkey/Turkey.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## UKRAINE ##
+
+FILE:
+Ukraine/Ukraine.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Ukraine/Ukraine.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Ukraine/Ukraine.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Ukraine/Ukraine.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## VIETNAM ##
+
+FILE:
+Vietnam/Vietnam.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Vietnam/Vietnam.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Vietnam/Vietnam.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Vietnam/Vietnam.html
+
+
+----------------------------------------------------------------------------------------------------
+
+## ZULU ##
+
+FILE:
+Zulu/Zulu.html
+
+VIEW 1 (Mirror 1): https://committothetimeline-70ca38.gitlab.io/Zulu/Zulu.html
+
+VIEW 2 (Mirror 2): https://RealityOnAirplaneMode.github.io/Veilocity/Zulu/Zulu.html
+
+VIEW 3 (Mirror 2): https://truthunbent.github.io/veilocity/Zulu/Zulu.html
+
+
+----------------------------------------------------------------------------------------------------
