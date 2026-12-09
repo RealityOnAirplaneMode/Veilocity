@@ -3387,8 +3387,78 @@ The evidence I have released records what happened.
   // Run again after post cleanup, in case images were moved/rebuilt by earlier DOM edits.
   wrapReportImagesInSpoilers(chatlog);
 
+  // v36: restore native video attachments and promote video file links.
+  // Run after report DOM cleanup, preserving original relative media URLs.
+  function enhanceVideoAttachments(root) {
+    const videoFile = /\.(mp4|m4v|webm|ogv|ogg|mov|mkv|avi|3gp)(?:[?#].*)?$/i;
+    function filename(url) {
+      return decodeFilenamePart(url.split(/[?#]/)[0].split("/").pop() || "Video");
+    }
+    function setup(video, url, originalLink) {
+      if (video.closest(".veilocity-video-card")) return;
+      const card = document.createElement("div");
+      card.className = "veilocity-video-card";
+      const label = document.createElement("div");
+      label.className = "veilocity-video-label";
+      label.textContent = "Video — " + filename(url);
+      const anchor = originalLink || video;
+      anchor.before(card);
+      card.append(label, video);
+      video.controls = true;
+      video.preload = "none";
+      video.playsInline = true;
+      video.removeAttribute("autoplay");
+      video.hidden = false;
+      video.removeAttribute("width");
+      video.removeAttribute("height");
+      video.classList.add("veilocity-video-player");
+      if (url) {
+        const link = document.createElement("a");
+        link.className = "veilocity-video-open";
+        link.href = url;
+        link.textContent = "Open video file";
+        card.appendChild(link);
+      }
+      if (originalLink) originalLink.remove();
+    }
+    root.querySelectorAll("video").forEach(video => {
+      const source = video.querySelector("source[src]");
+      const url = video.getAttribute("src") || (source && source.getAttribute("src")) || "";
+      setup(video, url);
+    });
+    root.querySelectorAll(".chatlog__attachment a[href], .chatlog__attachment-generic a[href], .chatlog__content a[href], .chatlog__embed a[href]").forEach(link => {
+      if (link.closest(".veilocity-video-card") || link.querySelector("video")) return;
+      const url = link.getAttribute("href") || "";
+      if (!videoFile.test(url)) return;
+      const attachment = link.closest(".chatlog__attachment, .chatlog__attachment-generic");
+      if (attachment && attachment.querySelector("video")) return;
+      const video = document.createElement("video");
+      video.preload = "none";
+      video.src = url;
+      // Replace the whole generic file card, not its fixed-height inner link.
+      const generic = link.closest(".chatlog__attachment-generic");
+      setup(video, url, generic || link);
+    });
+  }
+  enhanceVideoAttachments(chatlog);
+
   const style = document.createElement("style");
   style.textContent = `
+    .veilocity-video-card {
+      display: block !important; width: 100% !important; min-width: 0 !important;
+      max-width: 720px !important; box-sizing: border-box !important;
+      margin: 12px 0 !important; padding: 12px !important;
+      border: 1px solid var(--line) !important; border-radius: 14px !important;
+      background: var(--panel) !important;
+    }
+    .veilocity-video-label { font-weight: 700; color: var(--accent-3); overflow-wrap: anywhere; margin-bottom: 8px; }
+    .veilocity-video-card .veilocity-video-player {
+      display: block !important; visibility: visible !important; opacity: 1 !important;
+      width: 100% !important; max-width: 100% !important; height: auto !important;
+      min-height: 100px; max-height: 75vh; background: #000; border-radius: 10px;
+    }
+    .veilocity-video-card .veilocity-video-open { display: block !important; margin-top: 8px; white-space: normal !important; text-align: left !important; }
+
     :root {
       --bg-1: #e7d8c2;
       --bg-2: #cbb79e;
